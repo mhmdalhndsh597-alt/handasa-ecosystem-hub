@@ -29,9 +29,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Scan public GitHub projects
+      - name: Scan public GitHub, GitLab, and Hugging Face projects
         env:
           GITHUB_READ_TOKEN: ${{ secrets.GITHUB_READ_TOKEN }}
+          GITLAB_READ_TOKEN: ${{ secrets.GITLAB_READ_TOKEN }}
+          HF_READ_TOKEN: ${{ secrets.HF_READ_TOKEN }}
+          PLATFORMS: github,gitlab,huggingface
           RESULTS_PER_QUERY: "10"
           TRENDING_OUTPUT: reports/trending.json
         run: python trending_scanner.py
